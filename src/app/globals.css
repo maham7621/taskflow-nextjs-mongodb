@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  color: #17212f;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+@layer components {
+  .button-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-violet-700 focus:outline-none focus:ring-4 focus:ring-violet-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .button-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-4 focus:ring-slate-100 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .icon-button {
+    @apply inline-grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-ink disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .form-label {
+    @apply flex flex-col gap-2 text-sm font-semibold text-slate-700;
+  }
+
+  .form-input {
+    @apply min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm font-normal text-ink outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-violet-100;
+  }
+
+  .form-error {
+    @apply rounded-xl border border-rose-100 bg-rose-50 px-3.5 py-3 text-sm font-medium text-rose-700;
+  }
+
+  .stat-card {
+    @apply flex items-center rounded-2xl border border-slate-100 bg-white p-5 shadow-card;
+  }
+
+  .project-card {
+    @apply rounded-2xl border border-slate-100 bg-white p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lg;
+  }
+
+  .status-pill {
+    @apply rounded-full px-2.5 py-1 text-[11px] font-bold;
+  }
+
+  .status-pending {
+    @apply bg-amber-50 text-amber-700;
+  }
+
+  .status-progress {
+    @apply bg-violet-50 text-violet-700;
+  }
+
+  .status-completed {
+    @apply bg-emerald-50 text-emerald-700;
+  }
+
+  .priority-low {
+    @apply text-slate-500;
+  }
+
+  .priority-medium {
+    @apply text-amber-600;
+  }
+
+  .priority-high {
+    @apply text-rose-600;
+  }
+
+  .search-field {
+    @apply flex h-10 items-center gap-2.5 rounded-xl border border-slate-200 bg-white px-3.5 focus-within:border-brand focus-within:ring-4 focus-within:ring-violet-100;
+  }
+
+  .search-field input {
+    @apply w-full min-w-0 bg-transparent text-sm outline-none placeholder:text-slate-400 sm:w-52;
+  }
+
+  .filter-select {
+    @apply h-10 rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-600 outline-none focus:border-brand focus:ring-4 focus:ring-violet-100;
+  }
+
+  .empty-state {
+    @apply flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-12 text-center;
+  }
+
+  .empty-state h3 {
+    @apply mt-4 text-base font-bold text-ink;
+  }
+
+  .empty-state p {
+    @apply mt-1 max-w-sm text-sm leading-6 text-muted;
+  }
+
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.15em] text-brand;
+  }
+
+  .auth-brand {
+    @apply inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-ink;
+  }
+
+  .auth-brand span {
+    @apply grid h-9 w-9 place-items-center rounded-xl bg-brand text-white;
+  }
+
+  .auth-card {
+    @apply w-full max-w-md rounded-3xl border border-slate-100 bg-white p-7 shadow-card sm:p-9;
+  }
+
+  .auth-card h1 {
+    @apply mt-2 text-2xl font-bold tracking-tight text-ink;
+  }
+
+  .auth-description {
+    @apply mt-2 text-sm leading-6 text-muted;
+  }
+
+  .auth-switch {
+    @apply mt-6 text-center text-sm text-slate-500;
+  }
+
+  .auth-switch a {
+    @apply font-bold text-brand hover:text-violet-700;
+  }
+}
+
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem 1.25rem;
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(232, 229, 255, 0.85), transparent 38%),
+    radial-gradient(ellipse at 90% 90%, rgba(255, 239, 215, 0.55), transparent 32%),
+    #f8f9fc;
+}
+
+.auth-brand {
+  text-decoration: none;
+}
+
+.auth-footnote {
+  color: #94a0b0;
+  font-size: 0.8rem;
+}
+
+.modal-backdrop {
+  position: fixed;
+  z-index: 50;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+.modal-card {
+  width: min(100%, 42rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  border: 1px solid #eef0f4;
+  border-radius: 1.5rem;
+  background: white;
+  padding: 1.5rem;
+  box-shadow: 0 25px 70px rgba(15, 23, 42, 0.22);
+}
+
+@media (min-width: 640px) {
+  .modal-card {
+    padding: 2rem;
+  }
+}
